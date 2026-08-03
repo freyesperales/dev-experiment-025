@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "herald-a2a-auditor"
+version = "0.1.0"
+description = "Offline, LLM-free, dependency-free trust & safety auditor for the A2A AgentCard."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "freyesperales" }]
+keywords = ["a2a", "agent2agent", "agentcard", "security", "prompt-injection", "audit"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+herald = "herald.cli:main"
+
+[tool.setuptools]
+packages = ["herald"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

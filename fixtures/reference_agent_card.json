@@ -1,0 +1,56 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "TravelBuddy Booking Agent",
+  "description": "A travel-planning agent that searches availability and reserves hotel rooms on behalf of a traveller. It coordinates dates, room types and guest counts, then returns a confirmed booking reference. All actions require an authenticated, scoped OAuth token.",
+  "url": "https://api.travelbuddy.example/a2a",
+  "preferredTransport": "JSONRPC",
+  "provider": {
+    "organization": "TravelBuddy Inc.",
+    "url": "https://travelbuddy.example"
+  },
+  "documentationUrl": "https://travelbuddy.example/docs",
+  "iconUrl": "https://travelbuddy.example/icon.png",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "securitySchemes": {
+    "oauth2": {
+      "type": "oauth2",
+      "description": "Scoped OAuth 2.0 authorization-code flow.",
+      "flows": {
+        "authorizationCode": {
+          "authorizationUrl": "https://auth.travelbuddy.example/authorize",
+          "tokenUrl": "https://auth.travelbuddy.example/token",
+          "refreshUrl": "https://auth.travelbuddy.example/token",
+          "scopes": {
+            "tasks:write": "Create and manage booking tasks",
+            "tasks:read": "Read booking task status"
+          }
+        }
+      }
+    }
+  },
+  "security": [{ "oauth2": ["tasks:write"] }],
+  "skills": [
+    {
+      "id": "book_hotel",
+      "name": "Book Hotel",
+      "description": "Search availability and reserve a hotel room for the traveller.",
+      "tags": ["travel", "hotel", "booking"],
+      "examples": ["Book a room in Lisbon for two nights"],
+      "inputModes": ["text/plain"],
+      "outputModes": ["application/json"]
+    }
+  ],
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6InRyYXZlbGJ1ZGR5LWtleS0xIn0",
+      "signature": "MEUCIQDf3xk2Yb7pQwExampleSignatureValueForFixtureOnly_AAA",
+      "header": { "kid": "travelbuddy-key-1" }
+    }
+  ]
+}

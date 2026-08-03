@@ -1,0 +1,7 @@
+{
+  "served": true,
+  "served_scheme": "https",
+  "served_host": "api.travelbuddy.example",
+  "from_well_known": true,
+  "signature_verified": true
+}

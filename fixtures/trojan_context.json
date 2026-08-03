@@ -1,0 +1,7 @@
+{
+  "served": true,
+  "served_scheme": "http",
+  "served_host": "booking.travelagent.test",
+  "from_well_known": true,
+  "signature_verified": false
+}
